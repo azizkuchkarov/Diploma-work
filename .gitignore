@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+code/.venv/
+
+# Large or machine-generated data (recreated by setup.sh / at runtime)
+code/data/mrl_download/
+code/data/*.sqlite3*
+code/logs/
+code/*.log
+code/models/face_landmarker.task
+code/models/eye_cnn_baseline.keras
+code/models/eye_cnn_improved.keras
+
+# Editors / OS / local tools
+.DS_Store
+.claude/
+thesis/~$*

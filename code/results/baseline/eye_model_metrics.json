@@ -1,0 +1,22 @@
+{
+  "accuracy": 0.8917486752460257,
+  "precision_closed": 0.9189732142857143,
+  "recall_closed": 0.8926712922810061,
+  "f1_closed": 0.905631324241091,
+  "roc_auc": 0.9511036518310974,
+  "confusion_matrix": [
+    [
+      2951,
+      363
+    ],
+    [
+      495,
+      4117
+    ]
+  ],
+  "params_total": 411489,
+  "train_time_s": 351.2,
+  "inference_ms_two_eyes": 43.24,
+  "model_size_mb": 4.7,
+  "report": "              precision    recall  f1-score   support\n\n        open     0.8564    0.8905    0.8731      3314\n      closed     0.9190    0.8927    0.9056      4612\n\n    accuracy                         0.8917      7926\n   macro avg     0.8877    0.8916    0.8894      7926\nweighted avg     0.8928    0.8917    0.8920      7926\n"
+}

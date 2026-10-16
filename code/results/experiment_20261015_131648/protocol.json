@@ -1,0 +1,418 @@
+{
+ "cnn": true,
+ "ear_threshold": 0.21752058517424439,
+ "yaw0": -31.00268272586389,
+ "pitch0": -7.08876629386441,
+ "steps": [
+  {
+   "phase": "calibration",
+   "trial": 0,
+   "text": "Look at the camera with eyes open",
+   "speech": "Calibration. Look at the camera.",
+   "duration": 8,
+   "expected": null,
+   "start": 0.033,
+   "end": 8.063
+  },
+  {
+   "phase": "normal",
+   "trial": 0,
+   "text": "Look at the camera, blink naturally",
+   "speech": "Normal driving. Look at the camera and blink naturally for one minute.",
+   "duration": 60,
+   "expected": null,
+   "start": 8.101,
+   "end": 68.113
+  },
+  {
+   "phase": "closure_short",
+   "trial": 1,
+   "text": "CLOSE YOUR EYES (short)",
+   "speech": "Close your eyes",
+   "duration": 2.5,
+   "expected": "EYES_CLOSED",
+   "start": 68.152,
+   "end": 70.672
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Open your eyes, look at the camera",
+   "speech": "Open your eyes",
+   "duration": 6,
+   "expected": null,
+   "start": 70.712,
+   "end": 76.717
+  },
+  {
+   "phase": "closure_short",
+   "trial": 2,
+   "text": "CLOSE YOUR EYES (short)",
+   "speech": "Close your eyes",
+   "duration": 2.5,
+   "expected": "EYES_CLOSED",
+   "start": 76.754,
+   "end": 79.258
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Open your eyes, look at the camera",
+   "speech": "Open your eyes",
+   "duration": 6,
+   "expected": null,
+   "start": 79.301,
+   "end": 85.315
+  },
+  {
+   "phase": "closure_short",
+   "trial": 3,
+   "text": "CLOSE YOUR EYES (short)",
+   "speech": "Close your eyes",
+   "duration": 2.5,
+   "expected": "EYES_CLOSED",
+   "start": 85.355,
+   "end": 87.861
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Open your eyes, look at the camera",
+   "speech": "Open your eyes",
+   "duration": 6,
+   "expected": null,
+   "start": 87.902,
+   "end": 93.917
+  },
+  {
+   "phase": "closure_short",
+   "trial": 4,
+   "text": "CLOSE YOUR EYES (short)",
+   "speech": "Close your eyes",
+   "duration": 2.5,
+   "expected": "EYES_CLOSED",
+   "start": 93.957,
+   "end": 96.465
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Open your eyes, look at the camera",
+   "speech": "Open your eyes",
+   "duration": 6,
+   "expected": null,
+   "start": 96.503,
+   "end": 102.519
+  },
+  {
+   "phase": "closure_short",
+   "trial": 5,
+   "text": "CLOSE YOUR EYES (short)",
+   "speech": "Close your eyes",
+   "duration": 2.5,
+   "expected": "EYES_CLOSED",
+   "start": 102.557,
+   "end": 105.065
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Open your eyes, look at the camera",
+   "speech": "Open your eyes",
+   "duration": 6,
+   "expected": null,
+   "start": 105.103,
+   "end": 111.12
+  },
+  {
+   "phase": "closure_long",
+   "trial": 1,
+   "text": "CLOSE YOUR EYES (long)",
+   "speech": "Close your eyes",
+   "duration": 4.5,
+   "expected": "MICROSLEEP",
+   "start": 111.157,
+   "end": 115.673
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Open your eyes, look at the camera",
+   "speech": "Open your eyes",
+   "duration": 6,
+   "expected": null,
+   "start": 115.71,
+   "end": 121.725
+  },
+  {
+   "phase": "closure_long",
+   "trial": 2,
+   "text": "CLOSE YOUR EYES (long)",
+   "speech": "Close your eyes",
+   "duration": 4.5,
+   "expected": "MICROSLEEP",
+   "start": 121.763,
+   "end": 126.277
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Open your eyes, look at the camera",
+   "speech": "Open your eyes",
+   "duration": 6,
+   "expected": null,
+   "start": 126.315,
+   "end": 132.336
+  },
+  {
+   "phase": "closure_long",
+   "trial": 3,
+   "text": "CLOSE YOUR EYES (long)",
+   "speech": "Close your eyes",
+   "duration": 4.5,
+   "expected": "MICROSLEEP",
+   "start": 132.374,
+   "end": 136.883
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Open your eyes, look at the camera",
+   "speech": "Open your eyes",
+   "duration": 6,
+   "expected": null,
+   "start": 136.921,
+   "end": 142.939
+  },
+  {
+   "phase": "closure_long",
+   "trial": 4,
+   "text": "CLOSE YOUR EYES (long)",
+   "speech": "Close your eyes",
+   "duration": 4.5,
+   "expected": "MICROSLEEP",
+   "start": 142.979,
+   "end": 147.496
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Open your eyes, look at the camera",
+   "speech": "Open your eyes",
+   "duration": 6,
+   "expected": null,
+   "start": 147.538,
+   "end": 153.546
+  },
+  {
+   "phase": "closure_long",
+   "trial": 5,
+   "text": "CLOSE YOUR EYES (long)",
+   "speech": "Close your eyes",
+   "duration": 4.5,
+   "expected": "MICROSLEEP",
+   "start": 153.586,
+   "end": 158.103
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Open your eyes, look at the camera",
+   "speech": "Open your eyes",
+   "duration": 6,
+   "expected": null,
+   "start": 158.139,
+   "end": 164.153
+  },
+  {
+   "phase": "yawn",
+   "trial": 1,
+   "text": "YAWN widely",
+   "speech": "Yawn",
+   "duration": 5,
+   "expected": "YAWN",
+   "start": 164.194,
+   "end": 169.204
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Look at the camera",
+   "speech": "Look at the camera",
+   "duration": 6,
+   "expected": null,
+   "start": 169.243,
+   "end": 175.26
+  },
+  {
+   "phase": "yawn",
+   "trial": 2,
+   "text": "YAWN widely",
+   "speech": "Yawn",
+   "duration": 5,
+   "expected": "YAWN",
+   "start": 175.3,
+   "end": 180.311
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Look at the camera",
+   "speech": "Look at the camera",
+   "duration": 6,
+   "expected": null,
+   "start": 180.351,
+   "end": 186.368
+  },
+  {
+   "phase": "yawn",
+   "trial": 3,
+   "text": "YAWN widely",
+   "speech": "Yawn",
+   "duration": 5,
+   "expected": "YAWN",
+   "start": 186.405,
+   "end": 191.425
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Look at the camera",
+   "speech": "Look at the camera",
+   "duration": 6,
+   "expected": null,
+   "start": 191.463,
+   "end": 197.481
+  },
+  {
+   "phase": "distraction",
+   "trial": 1,
+   "text": "LOOK LEFT, away from the camera",
+   "speech": "Look left",
+   "duration": 5,
+   "expected": "DISTRACTION",
+   "start": 197.518,
+   "end": 202.528
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Look at the camera",
+   "speech": "Look at the camera",
+   "duration": 6,
+   "expected": null,
+   "start": 202.566,
+   "end": 208.582
+  },
+  {
+   "phase": "distraction",
+   "trial": 2,
+   "text": "LOOK RIGHT, away from the camera",
+   "speech": "Look right",
+   "duration": 5,
+   "expected": "DISTRACTION",
+   "start": 208.623,
+   "end": 213.637
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Look at the camera",
+   "speech": "Look at the camera",
+   "duration": 6,
+   "expected": null,
+   "start": 213.674,
+   "end": 219.691
+  },
+  {
+   "phase": "distraction",
+   "trial": 3,
+   "text": "LOOK LEFT, away from the camera",
+   "speech": "Look left",
+   "duration": 5,
+   "expected": "DISTRACTION",
+   "start": 219.73,
+   "end": 224.746
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Look at the camera",
+   "speech": "Look at the camera",
+   "duration": 6,
+   "expected": null,
+   "start": 224.784,
+   "end": 230.8
+  },
+  {
+   "phase": "distraction",
+   "trial": 4,
+   "text": "LOOK RIGHT, away from the camera",
+   "speech": "Look right",
+   "duration": 5,
+   "expected": "DISTRACTION",
+   "start": 230.837,
+   "end": 235.852
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Look at the camera",
+   "speech": "Look at the camera",
+   "duration": 6,
+   "expected": null,
+   "start": 235.892,
+   "end": 241.909
+  },
+  {
+   "phase": "distraction",
+   "trial": 5,
+   "text": "LOOK LEFT, away from the camera",
+   "speech": "Look left",
+   "duration": 5,
+   "expected": "DISTRACTION",
+   "start": 241.947,
+   "end": 246.962
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Look at the camera",
+   "speech": "Look at the camera",
+   "duration": 6,
+   "expected": null,
+   "start": 246.999,
+   "end": 253.014
+  },
+  {
+   "phase": "distraction",
+   "trial": 6,
+   "text": "LOOK RIGHT, away from the camera",
+   "speech": "Look right",
+   "duration": 5,
+   "expected": "DISTRACTION",
+   "start": 253.055,
+   "end": 258.069
+  },
+  {
+   "phase": "rest",
+   "trial": 0,
+   "text": "Look at the camera",
+   "speech": "Look at the camera",
+   "duration": 6,
+   "expected": null,
+   "start": 258.106,
+   "end": 264.123
+  },
+  {
+   "phase": "end",
+   "trial": 0,
+   "text": "Finished. Thank you!",
+   "speech": "Experiment finished. Thank you.",
+   "duration": 2,
+   "expected": null,
+   "start": 264.165,
+   "end": 266.17
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+opencv-python>=4.9
+mediapipe>=0.10.14
+tensorflow>=2.16
+numpy
+pandas
+paho-mqtt>=2.0
+fastapi>=0.115
+uvicorn[standard]>=0.30
+requests
+scikit-learn
+matplotlib
+python-docx

@@ -1,0 +1,103 @@
+{
+ "performance": {
+  "frames": 6807,
+  "duration_s": 266.1,
+  "fps": 25.6,
+  "proc_ms_mean": 13.08,
+  "proc_ms_median": 13.15,
+  "proc_ms_p95": 13.52,
+  "face_detected_ratio": 0.9802
+ },
+ "per_phase": [
+  {
+   "phase": "closure_short",
+   "trials": 5,
+   "detected": 5,
+   "latency_mean": 1.515,
+   "latency_std": 0.0162172747,
+   "delay_mean": 0.015,
+   "behaviour_mean": 2.7144
+  },
+  {
+   "phase": "closure_long",
+   "trials": 5,
+   "detected": 5,
+   "latency_mean": 3.0084,
+   "latency_std": 0.0016733201,
+   "delay_mean": 0.0084,
+   "behaviour_mean": 4.8282
+  },
+  {
+   "phase": "yawn",
+   "trials": 3,
+   "detected": 2,
+   "latency_mean": 1.5125,
+   "latency_std": 0.0148492424,
+   "delay_mean": 0.0125,
+   "behaviour_mean": 1.9081291834
+  },
+  {
+   "phase": "distraction",
+   "trials": 6,
+   "detected": 3,
+   "latency_mean": 2.9856666667,
+   "latency_std": 0.0149777613,
+   "delay_mean": -0.0143333333,
+   "behaviour_mean": 3.1871666667
+  }
+ ],
+ "false_alarms": {
+  "count": 5,
+  "minutes": 2.27,
+  "per_min": 2.2,
+  "events": [
+   {
+    "phase": "normal",
+    "start": 13.357,
+    "condition": "DROWSINESS",
+    "count": 3
+   },
+   {
+    "phase": "normal",
+    "start": 13.357,
+    "condition": "REPEATED_WARNINGS",
+    "count": 1
+   },
+   {
+    "phase": "rest",
+    "start": 75.951,
+    "condition": "MICROSLEEP",
+    "count": 1
+   }
+  ]
+ },
+ "ablation": {
+  "EAR only": {
+   "closure_trials": 10,
+   "detected": 10,
+   "detection_rate": 1.0,
+   "false_alarms": 1,
+   "false_alarms_per_min": 0.44009564745404683
+  },
+  "CNN only": {
+   "closure_trials": 10,
+   "detected": 10,
+   "detection_rate": 1.0,
+   "false_alarms": 1,
+   "false_alarms_per_min": 0.44009564745404683
+  },
+  "EAR + CNN (2.1)": {
+   "closure_trials": 10,
+   "detected": 10,
+   "detection_rate": 1.0,
+   "false_alarms": 1,
+   "false_alarms_per_min": 0.44009564745404683
+  }
+ },
+ "blinks": {
+  "blinks": 17,
+  "blinks_per_min": 16.997450382442633,
+  "mean_blink_ms": 453.2745098039213
+ },
+ "ear_threshold": 0.19350337668671433
+}

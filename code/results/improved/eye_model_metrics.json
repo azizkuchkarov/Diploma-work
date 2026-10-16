@@ -1,0 +1,35 @@
+{
+  "config": {
+    "data": "data/mrl_download/mrlEyes_2018_01",
+    "epochs_head": 4,
+    "epochs_fine": 8,
+    "tag": "improved",
+    "dropout": 0.5,
+    "strong_aug": true,
+    "label_smoothing": 0.1,
+    "fine_layers": 30,
+    "fine_lr": 5e-05,
+    "patience": 2
+  },
+  "best_val_accuracy": 0.92635178565979,
+  "accuracy": 0.7128438051980822,
+  "precision_closed": 0.765213442325159,
+  "recall_closed": 0.730702515177797,
+  "f1_closed": 0.7475598935226264,
+  "roc_auc": 0.7878510953294938,
+  "confusion_matrix": [
+    [
+      2280,
+      1034
+    ],
+    [
+      1242,
+      3370
+    ]
+  ],
+  "params_total": 411489,
+  "train_time_s": 560.5,
+  "inference_ms_two_eyes": 3.17,
+  "model_size_mb": 4.55,
+  "report": "              precision    recall  f1-score   support\n\n        open     0.6474    0.6880    0.6671      3314\n      closed     0.7652    0.7307    0.7476      4612\n\n    accuracy                         0.7128      7926\n   macro avg     0.7063    0.7093    0.7073      7926\nweighted avg     0.7159    0.7128    0.7139      7926\n"
+}
