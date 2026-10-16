@@ -304,8 +304,46 @@ def ear_figure():
     save(fig, "fig1_1_ear.png")
 
 
+# ---------------------------------------------------------------- Database ER diagram (manual)
+def er_diagram():
+    tables = [
+        ("sensor_readings", "1 row per second", ["id  INTEGER PK", "ts  REAL (Unix s)", "vehicle_id  TEXT", "heart_rate  REAL (bpm)",
+                                                 "alcohol  REAL (mg/L)", "accel_x/y/z  REAL (g)", "lat, lon  REAL (deg)",
+                                                 "speed  REAL (km/h)", "scenario  TEXT"]),
+        ("vision_readings", "2 rows per second", ["id  INTEGER PK", "ts  REAL (Unix s)", "vehicle_id  TEXT", "ear  REAL",
+                                                  "mar  REAL", "perclos  REAL (0-1)", "yaw, pitch  REAL (deg)",
+                                                  "p_closed  REAL (0-1)", "state  TEXT"]),
+        ("risk_changes", "on change / every 2 s", ["id  INTEGER PK", "ts  REAL (Unix s)", "vehicle_id  TEXT",
+                                                   "level  INTEGER (0-3)", "reasons  TEXT (JSON)"]),
+        ("events", "on every alert", ["id  INTEGER PK", "ts  REAL (Unix s)", "vehicle_id  TEXT", "level  INTEGER (1-3)",
+                                      "type  TEXT", "message  TEXT", "lat, lon  REAL (deg)", "notified  INTEGER (0/1)"]),
+    ]
+    fig, ax = plt.subplots(figsize=(11, 6.2))
+    ax.set_xlim(0, 16.5); ax.set_ylim(0, 9.8); ax.axis("off")
+    veh = box(ax, 6.75, 4.0, 3.0, 1.3, "vehicle_id\n(e.g. car-01)", fc="#fffde7", fs=9)
+    ax.text(8.25, 5.55, "Vehicle", ha="center", fontsize=9.5, fontweight="bold", color=INK)
+    pos = [(0.2, 4.9), (11.4, 4.9), (0.2, 0.2), (11.4, 0.2)]
+    for (name, rate, cols), (x, y) in zip(tables, pos):
+        h = 0.42 * len(cols) + 0.75
+        ax.add_patch(FancyBboxPatch((x, y), 4.9, h, boxstyle="round,pad=0,rounding_size=0.08", fc="#ffffff", ec=INK, lw=1.1))
+        ax.add_patch(FancyBboxPatch((x, y + h - 0.6), 4.9, 0.6, boxstyle="round,pad=0,rounding_size=0.08", fc=C_EDGE, ec=INK, lw=1.1))
+        ax.text(x + 0.2, y + h - 0.3, name, va="center", fontsize=9.5, fontweight="bold", color=INK, family="DejaVu Sans Mono")
+        ax.text(x + 4.7, y + h - 0.3, rate, va="center", ha="right", fontsize=7.5, color="#546e7a")
+        for i, c in enumerate(cols):
+            ax.text(x + 0.25, y + h - 0.95 - i * 0.42, c, va="center", fontsize=8, color=INK, family="DejaVu Sans Mono")
+        cx = x + 4.9 if x < 5 else x
+        arrow(ax, (cx, y + h / 2), ((6.75 if x < 5 else 9.75), 4.65), lw=1.0)
+    ax.text(8.25, 3.4, "1 vehicle → many rows in each table\nindexes on (vehicle_id, ts)", ha="center", fontsize=8, color="#546e7a")
+    out = OUT.parent.parent / "docs" / "figures"
+    out.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out / "er_diagram.png", dpi=300, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print("saved", out / "er_diagram.png")
+
+
 if __name__ == "__main__":
     ear_figure()
     architecture()
     wiring()
     flowchart()
+    er_diagram()

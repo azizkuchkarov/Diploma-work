@@ -586,7 +586,7 @@ Diplom Work/
 │   │   ├── storage.py        SQLite schema and access
 │   │   ├── risk.py           Risk engine (levels, escalation, cooldown)
 │   │   ├── local_alert.py    Sound alarm
-│   │   └── vision/           landmarks.py, metrics.py, eye_classifier.py, pipeline.py, tracker.py
+│   │   └── vision/           landmarks, metrics, eye_classifier, pipeline, tracker
 │   ├── train_eye_model.py    CNN training and evaluation
 │   ├── experiment.py         Guided experiment
 │   ├── analyze_experiment.py Experiment analysis
