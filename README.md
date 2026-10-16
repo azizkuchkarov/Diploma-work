@@ -1,5 +1,7 @@
 # Diplom ishi: Intelligent safety monitoring system for drivers using IoT and AI
 
+📘 **To'liq qo'llanma (English): [docs/USER_MANUAL.md](docs/USER_MANUAL.md)** — arxitektura, ma'lumotlar bazasi, API, konfiguratsiya, muammolarni hal qilish.
+
 ## Papka tuzilishi
 
 | Papka / fayl | Nima bor |
