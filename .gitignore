@@ -16,3 +16,4 @@ code/models/eye_cnn_improved.keras
 .DS_Store
 .claude/
 thesis/~$*
+node_modules/
