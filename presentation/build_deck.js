@@ -37,7 +37,7 @@ async function main() {
   pres.layout = "LAYOUT_16x9"; // 10 x 5.625 in
   pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
   pres.title = "Intelligent Safety Monitoring System for Drivers using IoT and AI";
-  pres.subject = "Graduation thesis defense";
+  pres.subject = "Master's thesis defense";
   const C = pres.SchemeColor;
 
   // ---------------------------------------------------------------- layouts
@@ -84,14 +84,14 @@ async function main() {
   // ================================================================ 1. Title
   pres.addSection({ title: "Introduction" });
   let s = pres.addSlide({ masterName: "Dark", sectionTitle: "Introduction" });
-  T(s, "GRADUATION THESIS  ·  BACHELOR'S DEGREE", { x: 0.6, y: 0.75, w: 5.4, h: 0.3, fontSize: 11, bold: true, color: HEX.amber, charSpacing: 2 });
+  T(s, "MASTER'S THESIS  ·  DATA SCIENCE", { x: 0.6, y: 0.75, w: 5.4, h: 0.3, fontSize: 11, bold: true, color: HEX.amber, charSpacing: 2 });
   T(s, "Intelligent Safety Monitoring System for Drivers using IoT and AI", { x: 0.6, y: 1.15, w: 5.1, h: 1.75,
     fontSize: 30, bold: true, color: HEX.white, fontFace: THEME.headFontFace, valign: "top" });
   T(s, "DriverGuard — real-time detection of drowsiness, distraction, alcohol and crashes", { x: 0.6, y: 3.0, w: 5.0, h: 0.6,
     fontSize: 14, color: "CBD5E1", valign: "top" });
-  T(s, [{ text: "Student: ", options: { color: "94A3B8" } }, { text: "[Full name]", options: { color: HEX.white, breakLine: true } },
+  T(s, [{ text: "Student: ", options: { color: "94A3B8" } }, { text: "Aziz Kuchkarov Shuxratovich", options: { color: HEX.white, breakLine: true } },
         { text: "Supervisor: ", options: { color: "94A3B8" } }, { text: "[Academic degree, full name]", options: { color: HEX.white, breakLine: true } },
-        { text: "[University name]  ·  Tashkent 2026", options: { color: "94A3B8" } }],
+        { text: "IT Park University (ITPU)  ·  Tashkent 2026", options: { color: "94A3B8" } }],
     { x: 0.6, y: 4.05, w: 5.0, h: 0.95, fontSize: 11, valign: "top", paraSpaceAfter: 3 });
   s.addImage({ path: FIG("presentation/assets/dashboard.png"), x: 5.95, y: 0.95, w: 3.75, h: 3.75 * 1000 / 1600,
                rounding: false, shadow: { type: "outer", blur: 12, offset: 4, angle: 90, color: "000000", opacity: 0.45 } });

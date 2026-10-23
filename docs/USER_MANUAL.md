@@ -1,7 +1,7 @@
 # DriverGuard — User and Technical Manual
 
 **Intelligent Safety Monitoring System for Drivers using IoT and AI**
-Graduation thesis prototype · Version 1.0 · October 2026
+Master's thesis prototype · Version 1.0 · October 2026
 
 ---
 

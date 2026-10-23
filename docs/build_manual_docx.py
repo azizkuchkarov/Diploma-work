@@ -205,7 +205,7 @@ def cover(doc):
     add("DriverGuard", 40, True, ACCENT, before=150, after=4)
     add("User and Technical Manual", 22, False, INK, after=24)
     add("Intelligent Safety Monitoring System for Drivers using IoT and AI", 13, True, INK, after=4)
-    add("Graduation thesis prototype", 11, False, MUTED, after=120)
+    add("Master's thesis prototype", 11, False, MUTED, after=120)
     add("Version 1.0", 10.5, False, MUTED, after=2)
     add(date.today().strftime("%B %Y"), 10.5, False, MUTED, after=2)
     p = add("github.com/azizkuchkarov/Diploma-work", 10.5, False, ACCENT, after=0)

@@ -10,7 +10,7 @@ At the same time, recent advances in two technological areas create new opportun
 
 Commercial driver monitoring systems already exist in some premium vehicles, but they are expensive, tied to specific car manufacturers, and generally unavailable for the older and mid-range vehicles that make up the majority of the fleet in developing countries. There is therefore a clear need for an affordable, universal system that can be installed in any vehicle, that combines AI-based analysis of the driver's state with IoT-based data collection and remote notification, and that can not only warn the driver but also inform relatives or emergency services in critical situations.
 
-All of the above determines the relevance of the topic of this graduation thesis.
+All of the above determines the relevance of the topic of this master's thesis.
 
 **Aim of the work.** The aim of this thesis is to design and develop an intelligent safety monitoring system for drivers that uses artificial intelligence to detect drowsiness and distraction in real time and Internet of Things technologies to collect sensor data, transmit it to a monitoring platform and deliver alerts in dangerous situations.
 

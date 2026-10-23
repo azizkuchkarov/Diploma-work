@@ -1,6 +1,6 @@
 # CONCLUSION
 
-In this graduation thesis, an intelligent safety monitoring system for drivers based on Internet of Things technologies and artificial intelligence was designed, implemented as a software prototype and tested experimentally. The main results of the work are as follows.
+In this master's thesis, an intelligent safety monitoring system for drivers based on Internet of Things technologies and artificial intelligence was designed, implemented as a software prototype and tested experimentally. The main results of the work are as follows.
 
 1. The analysis of the causes of road accidents showed that the human factor is decisive in the vast majority of them, and that drowsiness, distraction, alcohol impairment and sudden health problems are among the most dangerous states of the driver. All of them have measurable external or physiological signs, which makes their automatic detection possible. The review of existing driver monitoring systems showed that they are either built into new and expensive vehicles or are costly professional fleet solutions, that most of them detect only one type of dangerous state, and that they rarely notify third parties. This confirmed the need for an affordable, universal, multi-sensor system with remote notification.
 

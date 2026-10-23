@@ -33,16 +33,16 @@ FORMAT = {
 TITLE_PAGE = [  # (text, size, bold, space_after_pt)
     ("MINISTRY OF HIGHER EDUCATION, SCIENCE AND INNOVATION", 14, True, 0),
     ("OF THE REPUBLIC OF UZBEKISTAN", 14, True, 18),
-    ("[UNIVERSITY NAME]", 14, True, 6),
+    ("IT PARK UNIVERSITY (ITPU)", 14, True, 6),
     ("Faculty of [FACULTY NAME]", 14, False, 0),
     ("Department of [DEPARTMENT NAME]", 14, False, 60),
-    ("GRADUATION THESIS", 16, True, 6),
-    ("for the bachelor's degree in [FIELD OF STUDY, code]", 14, False, 36),
+    ("MASTER'S THESIS", 16, True, 6),
+    ("for the master's degree in Data Science", 14, False, 36),
     ("Topic:", 14, False, 6),
     ("INTELLIGENT SAFETY MONITORING SYSTEM FOR DRIVERS USING IOT AND AI", 16, True, 80),
 ]
 TITLE_SIGNATURES = [
-    "Student: __________  [Full name], gr. [___]",
+    "Student: __________  Aziz Kuchkarov Shuxratovich",
     "Supervisor: __________  [Degree, full name]",
     "Head of department: __________  [Full name]",
     "Admitted to defence: «___» ____________ 2026",

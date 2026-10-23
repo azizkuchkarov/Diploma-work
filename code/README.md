@@ -1,6 +1,6 @@
 # Intelligent Safety Monitoring System for Drivers using IoT and AI
 
-Prototype for the graduation thesis. Runs on a laptop (macOS); the IoT sensors are simulated.
+Prototype for the master's thesis. Runs on a laptop (macOS); the IoT sensors are simulated.
 
 ## Components
 
