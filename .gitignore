@@ -18,3 +18,6 @@ code/models/eye_cnn_improved.keras
 thesis/~$*
 node_modules/
 ~$*
+
+# Generated preview of the thesis (build_docx.py)
+thesis/Diploma_Thesis_preview.pdf

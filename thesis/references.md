@@ -1,26 +1,40 @@
-# REFERENCES
+# BIBLIOGRAPHY
 
-1. World Health Organization. *Global Status Report on Road Safety 2023*. Geneva: WHO, 2023.
-2. Owens J. M., Dingus T. A., Guo F., Fang Y., Perez M., McClafferty J., Tefft B. *Prevalence of Drowsy Driving Crashes: Estimates from a Large-Scale Naturalistic Driving Study*. Washington, D.C.: AAA Foundation for Traffic Safety, 2018.
-3. Soukupová T., Čech J. Real-Time Eye Blink Detection using Facial Landmarks. In: *Proceedings of the 21st Computer Vision Winter Workshop*, Rimske Toplice, Slovenia, 2016.
-4. Kartynnik Y., Ablavatski A., Grishchenko I., Grundmann M. Real-time Facial Surface Geometry from Monocular Video on Mobile GPUs. *CVPR Workshop on Computer Vision for Augmented and Virtual Reality*, 2019. arXiv:1907.06724.
-5. Singh S. *Critical Reasons for Crashes Investigated in the National Motor Vehicle Crash Causation Survey*. Traffic Safety Facts Crash•Stats, Report No. DOT HS 812 115. Washington, D.C.: National Highway Traffic Safety Administration, 2015.
-6. World Health Organization. *Mobile Phone Use: A Growing Problem of Driver Distraction*. Geneva: WHO, 2011.
-7. Sahayadhas A., Sundaraj K., Murugappan M. Detecting Driver Drowsiness Based on Sensors: A Review. *Sensors*, 2012, 12(12), pp. 16937–16953.
-8. Regulation (EU) 2019/2144 of the European Parliament and of the Council of 27 November 2019 on type-approval requirements for motor vehicles ... as regards their general safety and the protection of vehicle occupants and vulnerable road users. *Official Journal of the European Union*, L 325, 16.12.2019.
-9. International Telecommunication Union. *Recommendation ITU-T Y.2060: Overview of the Internet of Things*. Geneva: ITU, 2012.
-10. Al-Fuqaha A., Guizani M., Mohammadi M., Aledhari M., Ayyash M. Internet of Things: A Survey on Enabling Technologies, Protocols, and Applications. *IEEE Communications Surveys & Tutorials*, 2015, 17(4), pp. 2347–2376.
-11. OASIS. *MQTT Version 5.0*. OASIS Standard, 7 March 2019.
-12. Viola P., Jones M. Rapid Object Detection using a Boosted Cascade of Simple Features. In: *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 2001, vol. 1, pp. 511–518.
-13. Dalal N., Triggs B. Histograms of Oriented Gradients for Human Detection. In: *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 2005, vol. 1, pp. 886–893.
-14. Kazemi V., Sullivan J. One Millisecond Face Alignment with an Ensemble of Regression Trees. In: *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 2014, pp. 1867–1874.
-15. Dinges D. F., Grace R. *PERCLOS: A Valid Psychophysiological Measure of Alertness as Assessed by Psychomotor Vigilance*. Tech Brief FHWA-MCRT-98-006. Washington, D.C.: Federal Highway Administration, 1998.
-16. LeCun Y., Bottou L., Bengio Y., Haffner P. Gradient-Based Learning Applied to Document Recognition. *Proceedings of the IEEE*, 1998, 86(11), pp. 2278–2324.
-17. Howard A. G., Zhu M., Chen B., Kalenichenko D., Wang W., Weyand T., Andreetto M., Adam H. MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications. arXiv:1704.04861, 2017.
-18. Sandler M., Howard A., Zhu M., Zhmoginov A., Chen L.-C. MobileNetV2: Inverted Residuals and Linear Bottlenecks. In: *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 2018, pp. 4510–4520.
-19. Ghoddoosian R., Galib M., Athitsos V. A Realistic Dataset and Baseline Temporal Model for Early Drowsiness Detection. In: *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)*, 2019.
-20. Fusek R. Pupil Localization Using Geodesic Distance. In: *Advances in Visual Computing (ISVC 2018)*, Lecture Notes in Computer Science, vol. 11241. Springer, 2018, pp. 433–444. (MRL Eye Dataset)
-21. Abtahi S., Omidyeganeh M., Shirmohammadi S., Hariri B. YawDD: A Yawning Detection Dataset. In: *Proceedings of the 5th ACM Multimedia Systems Conference (MMSys)*, 2014, pp. 24–28.
-22. Weng C.-H., Lai Y.-H., Lai S.-H. Driver Drowsiness Detection via a Hierarchical Temporal Deep Belief Network. In: *Computer Vision – ACCV 2016 Workshops*, Lecture Notes in Computer Science, vol. 10118. Springer, 2017, pp. 117–133.
-23. State Farm Distracted Driver Detection. Kaggle competition, 2016. URL: https://www.kaggle.com/c/state-farm-distracted-driver-detection
-24. White J., Thompson C., Turner H., Dougherty B., Schmidt D. C. WreckWatch: Automatic Traffic Accident Detection and Notification with Smartphones. *Mobile Networks and Applications*, 2011, 16(3), pp. 285–303.
+1. Abd El-Nabi, S., El-Shafai, W., El-Rabaie, E.-S. M., Ramadan, K. F., Abd El-Samie, F. E., & Mohsen, S. (2024). Machine learning and deep learning techniques for driver fatigue and drowsiness detection: A review. *Multimedia Tools and Applications, 83*(3), 9441–9477. https://doi.org/10.1007/s11042-023-15054-0
+2. Abtahi, S., Omidyeganeh, M., Shirmohammadi, S., & Hariri, B. (2014). YawDD: A yawning detection dataset. In *Proceedings of the 5th ACM Multimedia Systems Conference* (pp. 24–28). ACM. https://doi.org/10.1145/2557642.2563678
+3. Albadawi, Y., Takruri, M., & Awad, M. (2022). A review of recent developments in driver drowsiness detection systems. *Sensors, 22*(5), Article 2069. https://doi.org/10.3390/s22052069
+4. Al-Fuqaha, A., Guizani, M., Mohammadi, M., Aledhari, M., & Ayyash, M. (2015). Internet of Things: A survey on enabling technologies, protocols, and applications. *IEEE Communications Surveys & Tutorials, 17*(4), 2347–2376. https://doi.org/10.1109/COMST.2015.2444095
+5. Dalal, N., & Triggs, B. (2005). Histograms of oriented gradients for human detection. In *2005 IEEE Computer Society Conference on Computer Vision and Pattern Recognition* (Vol. 1, pp. 886–893). IEEE. https://doi.org/10.1109/CVPR.2005.177
+6. Dinges, D. F., & Grace, R. (1998). *PERCLOS: A valid psychophysiological measure of alertness as assessed by psychomotor vigilance* (Tech Brief FHWA-MCRT-98-006). Federal Highway Administration.
+7. Dua, M., Shakshi, Singla, R., Raj, S., & Jangra, A. (2021). Deep CNN models-based ensemble approach to driver drowsiness detection. *Neural Computing and Applications, 33*(8), 3155–3168. https://doi.org/10.1007/s00521-020-05209-7
+8. Euro NCAP. (2023). *Euro NCAP assessment protocol – Safety assist: Safe driving* (Version 10.3). European New Car Assessment Programme.
+9. European Parliament & Council of the European Union. (2019). Regulation (EU) 2019/2144 of the European Parliament and of the Council of 27 November 2019 on type-approval requirements for motor vehicles and their trailers, and systems, components and separate technical units intended for such vehicles, as regards their general safety and the protection of vehicle occupants and vulnerable road users. *Official Journal of the European Union, L 325*.
+10. Felderer, M., & Travassos, G. H. (Eds.). (2020). *Contemporary empirical methods in software engineering*. Springer. https://doi.org/10.1007/978-3-030-32489-6
+11. Florez, R., Palomino-Quispe, F., Coaquira-Castillo, R. J., & Herrera-Levano, J. C. (2023). A CNN-based approach for driver drowsiness detection by real-time eye state identification. *Applied Sciences, 13*(13), Article 7849. https://doi.org/10.3390/app13137849
+12. Fu, B., Boutros, F., Lin, C.-T., & Damer, N. (2024). *A survey on drowsiness detection – Modern applications and methods* (arXiv:2408.12990). arXiv. https://doi.org/10.48550/arXiv.2408.12990
+13. Fusek, R. (2018). Pupil localization using geodesic distance. In *Advances in visual computing (ISVC 2018)* (Lecture Notes in Computer Science, Vol. 11241, pp. 433–444). Springer. https://doi.org/10.1007/978-3-030-03801-4_38
+14. Ghoddoosian, R., Galib, M., & Athitsos, V. (2019). A realistic dataset and baseline temporal model for early drowsiness detection. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops*. IEEE.
+15. Hashemi, M., Mirrashid, A., & Beheshti Shirazi, A. (2020). Driver safety development: Real-time driver drowsiness detection system based on convolutional neural network. *SN Computer Science, 1*(5), Article 289. https://doi.org/10.1007/s42979-020-00306-9
+16. Howard, A. G., Zhu, M., Chen, B., Kalenichenko, D., Wang, W., Weyand, T., Andreetto, M., & Adam, H. (2017). *MobileNets: Efficient convolutional neural networks for mobile vision applications* (arXiv:1704.04861). arXiv. https://doi.org/10.48550/arXiv.1704.04861
+17. International Telecommunication Union. (2012). *Overview of the Internet of things* (Recommendation ITU-T Y.2060). ITU.
+18. Jahan, I., Uddin, K. M. A., Murad, S. A., Miah, M. S. U., Khan, T. Z., Masud, M., Aljahdali, S., & Bairagi, A. K. (2023). 4D: A real-time driver drowsiness detector using deep learning. *Electronics, 12*(1), Article 235. https://doi.org/10.3390/electronics12010235
+19. Kamboj, M., Kadian, K., Dwivedi, V., Wary, A., & Ojha, S. (2024). Advanced detection techniques for driver drowsiness: A comprehensive review of machine learning, deep learning, and physiological approaches. *Multimedia Tools and Applications, 83*(42), 90619–90682. https://doi.org/10.1007/s11042-024-19738-z
+20. Kartynnik, Y., Ablavatski, A., Grishchenko, I., & Grundmann, M. (2019). *Real-time facial surface geometry from monocular video on mobile GPUs* (arXiv:1907.06724). arXiv. https://doi.org/10.48550/arXiv.1907.06724
+21. Kashevnik, A., Shchedrin, R., Kaiser, C., & Stocker, A. (2021). Driver distraction detection methods: A literature review and framework. *IEEE Access, 9*, 60063–60076. https://doi.org/10.1109/ACCESS.2021.3073599
+22. Kazemi, V., & Sullivan, J. (2014). One millisecond face alignment with an ensemble of regression trees. In *2014 IEEE Conference on Computer Vision and Pattern Recognition* (pp. 1867–1874). IEEE. https://doi.org/10.1109/CVPR.2014.241
+23. LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998). Gradient-based learning applied to document recognition. *Proceedings of the IEEE, 86*(11), 2278–2324. https://doi.org/10.1109/5.726791
+24. Mishra, B., & Kertész, A. (2020). The use of MQTT in M2M and IoT systems: A survey. *IEEE Access, 8*, 201071–201086. https://doi.org/10.1109/ACCESS.2020.3035849
+25. OASIS. (2019). *MQTT version 5.0* (OASIS Standard). OASIS Open.
+26. Owens, J. M., Dingus, T. A., Guo, F., Fang, Y., Perez, M., McClafferty, J., & Tefft, B. (2018). *Prevalence of drowsy driving crashes: Estimates from a large-scale naturalistic driving study*. AAA Foundation for Traffic Safety.
+27. Safarov, F., Akhmedov, F., Abdusalomov, A. B., Nasimov, R., & Cho, Y. I. (2023). Real-time deep learning-based drowsiness detection: Leveraging computer-vision and eye-blink analyses for enhanced road safety. *Sensors, 23*(14), Article 6459. https://doi.org/10.3390/s23146459
+28. Sahayadhas, A., Sundaraj, K., & Murugappan, M. (2012). Detecting driver drowsiness based on sensors: A review. *Sensors, 12*(12), 16937–16953. https://doi.org/10.3390/s121216937
+29. Sandler, M., Howard, A., Zhu, M., Zhmoginov, A., & Chen, L.-C. (2018). MobileNetV2: Inverted residuals and linear bottlenecks. In *2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition* (pp. 4510–4520). IEEE. https://doi.org/10.1109/CVPR.2018.00474
+30. Singh, S. (2015). *Critical reasons for crashes investigated in the National Motor Vehicle Crash Causation Survey* (Report No. DOT HS 812 115). National Highway Traffic Safety Administration.
+31. Soukupová, T., & Čech, J. (2016). Real-time eye blink detection using facial landmarks. In *Proceedings of the 21st Computer Vision Winter Workshop*. Rimske Toplice, Slovenia.
+32. State Farm. (2016). *State Farm distracted driver detection* [Data set]. Kaggle. https://www.kaggle.com/c/state-farm-distracted-driver-detection
+33. Viola, P., & Jones, M. (2001). Rapid object detection using a boosted cascade of simple features. In *Proceedings of the 2001 IEEE Computer Society Conference on Computer Vision and Pattern Recognition* (Vol. 1, pp. 511–518). IEEE. https://doi.org/10.1109/CVPR.2001.990517
+34. Weng, C.-H., Lai, Y.-H., & Lai, S.-H. (2017). Driver drowsiness detection via a hierarchical temporal deep belief network. In *Computer Vision – ACCV 2016 Workshops* (Lecture Notes in Computer Science, Vol. 10118, pp. 117–133). Springer.
+35. White, J., Thompson, C., Turner, H., Dougherty, B., & Schmidt, D. C. (2011). WreckWatch: Automatic traffic accident detection and notification with smartphones. *Mobile Networks and Applications, 16*(3), 285–303. https://doi.org/10.1007/s11036-011-0304-8
+36. Wieringa, R. J. (2014). *Design science methodology for information systems and software engineering*. Springer. https://doi.org/10.1007/978-3-662-43839-8
+37. World Health Organization. (2011). *Mobile phone use: A growing problem of driver distraction*. WHO.
+38. World Health Organization. (2023). *Global status report on road safety 2023*. WHO.
