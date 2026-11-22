@@ -46,7 +46,8 @@ TITLE_PAGE = {
     "title": "INTELLIGENT SAFETY MONITORING SYSTEM FOR DRIVERS USING IOT AND AI",
     "author": "AZIZ KUCHKAROV",
     "degree": "MASTER OF SCIENCE",
-    "program": "PROGRAM ENGINEERING",
+    "program": "SOFTWARE ENGINEERING",
+    "specialization": "Specialization: Data Engineering and AI",
     "university": "IT PARK UNIVERSITY",
     "date": "December 2026",
 }
@@ -224,7 +225,8 @@ def insert_title_page(doc):
     make("the requirements for the degree of", after=12)
     make(tp["degree"], 14, True, after=6)
     make("in", after=6)
-    make(tp["program"], 14, True)
+    make(tp["program"], 14, True, after=6)
+    make(tp["specialization"])
     make(tp["university"], 14, True, before=120)
     make(tp["date"])
 
