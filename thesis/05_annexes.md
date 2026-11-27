@@ -43,4 +43,8 @@ The work on the master's qualification project was carried out according to the 
 
 ## Annex D: Supervisor's review
 
-[The review of the scientific supervisor will be inserted here.]
+The review of the scientific supervisor, Yevheniia Yakovenko, PhD, dated 26 November 2026, is reproduced below.
+
+![](figures/annex_d_supervisor_review-1.png)
+
+![](figures/annex_d_supervisor_review-2.png)

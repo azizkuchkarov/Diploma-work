@@ -26,7 +26,7 @@ TOCMARKER
 
 # ACKNOWLEDGMENTS
 
-I would like to express my sincere gratitude to my scientific supervisor, Roman Nemuchynskyi, for valuable advice, guidance and support at every stage of this work. I am also grateful to the teachers of IT Park University for the knowledge acquired during my studies and to my family for their patience and encouragement.
+I would like to express my sincere gratitude to my scientific supervisor, Yevheniia Yakovenko, PhD, Associate Professor of Lviv Polytechnic National University, for valuable advice, guidance and support at every stage of this work. I am also grateful to the teachers of IT Park University for the knowledge acquired during my studies and to my family for their patience and encouragement.
 
 # LIST OF ABBREVIATIONS
 

@@ -26,6 +26,8 @@ According to an estimate based on naturalistic driving data — continuous video
 
 **4. Sudden deterioration of health.** A heart attack, stroke, epileptic seizure, hypoglycaemia or loss of consciousness while driving can lead to a crash even with a fully alert and sober driver. In such cases, it is critically important not only to stop the vehicle safely but also to call for medical help as soon as possible.
 
+**Conditions in the vehicle cabin.** The state of the driver also depends on the environment inside the vehicle. Research on public transport has analysed the comfort and safety performance of passenger seats in large city buses (Kernytskyy et al., 2021) and models of the thermal comfort of users of urban and intercity transport (Yakovenko et al., 2022). These works treat seat ergonomics and the cabin microclimate as part of the comfort and safety of transport. Long hours in an uncomfortable seat or in a poorly ventilated cabin can contribute to fatigue, so cabin conditions are a possible additional source of data for a driver monitoring system, for example through temperature and humidity sensors.
+
 Analysis of these groups leads to an important conclusion: **most dangerous states of the driver have measurable external or physiological signs**. Eye closure, yawning and head position can be observed with a camera; heart rate can be measured with a pulse sensor; alcohol vapour can be detected with a gas sensor; a crash can be detected with an accelerometer. This makes it possible to build an automatic monitoring system that detects the dangerous state at an early stage and reacts before an accident happens — or, if an accident has already happened, immediately notifies those who can help.
 
 ## 1.2. Review of existing driver monitoring systems

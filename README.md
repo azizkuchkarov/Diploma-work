@@ -85,6 +85,5 @@ Shrift, interval va chegaralar `build_docx.py` faylining boshidagi `FORMAT` qism
 Ish ITPU Nizomi va shabloniga moslashtirilgan (`thesis/build_docx.py`, `Diploma_Thesis_preview.pdf` — tekshirish uchun PDF). Qolgan joylar:
 
 - `00_introduction.md` → **Publications**: maqola, tezis yoki konferensiyadagi chiqishlar ro'yxati (approbatsiya 15 ball).
-- `references.md` → ilmiy rahbar Roman Nemuchynskyi maqolalari (Nizom 3.8.6 bo'yicha majburiy; internetda topilmadi, rahbardan so'rash kerak).
 - `03_chapter3.md` → Figure 9 (kamera oynasi) skrinshoti: `thesis/figures/fig3_1_video.png`.
 - `05_annexes.md` → Annex B'dagi `[dates]`, Annex C (taqdimot slaydlari), Annex D (rahbar fikri).
