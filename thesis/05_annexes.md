@@ -39,7 +39,53 @@ The work on the master's qualification project was carried out according to the 
 
 ## Annex C: Presentation slides
 
-[The slides of the presentation for the public defence will be inserted here: two slides per page in portrait orientation.]
+The 23 slides of the presentation for the public defence are given below, two slides per page.
+
+![](figures/slides/slide-01.png)
+
+![](figures/slides/slide-02.png)
+
+![](figures/slides/slide-03.png)
+
+![](figures/slides/slide-04.png)
+
+![](figures/slides/slide-05.png)
+
+![](figures/slides/slide-06.png)
+
+![](figures/slides/slide-07.png)
+
+![](figures/slides/slide-08.png)
+
+![](figures/slides/slide-09.png)
+
+![](figures/slides/slide-10.png)
+
+![](figures/slides/slide-11.png)
+
+![](figures/slides/slide-12.png)
+
+![](figures/slides/slide-13.png)
+
+![](figures/slides/slide-14.png)
+
+![](figures/slides/slide-15.png)
+
+![](figures/slides/slide-16.png)
+
+![](figures/slides/slide-17.png)
+
+![](figures/slides/slide-18.png)
+
+![](figures/slides/slide-19.png)
+
+![](figures/slides/slide-20.png)
+
+![](figures/slides/slide-21.png)
+
+![](figures/slides/slide-22.png)
+
+![](figures/slides/slide-23.png)
 
 ## Annex D: Supervisor's review
 

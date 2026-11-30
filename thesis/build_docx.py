@@ -400,12 +400,30 @@ def style_lists(doc):
         suff.set(qn("w:val"), "space")
 
 
-def size_images(doc, max_width_cm=15.0):
+def size_images(doc, max_width_cm=15.0, slide_width_cm=16.0):
     for shape in doc.inline_shapes:
         if shape.width > Cm(max_width_cm):
             ratio = Cm(max_width_cm) / shape.width
             shape.width = Cm(max_width_cm)
             shape.height = int(shape.height * ratio)
+    # Annex C: presentation slides, two per page in portrait orientation (regulation 3.9.2)
+    in_slides = False
+    for p in doc.paragraphs:
+        if p.style.name.startswith("Heading"):
+            in_slides = p.text.startswith("Annex C")
+            continue
+        if not in_slides:
+            continue
+        p.paragraph_format.first_line_indent = Cm(0)
+        p.paragraph_format.space_after = Pt(6)
+        for d in p._p.findall(".//" + qn("wp:inline")):
+            ext = d.find(qn("wp:extent"))
+            cx, cy = int(ext.get("cx")), int(ext.get("cy"))
+            new_cx = int(Cm(slide_width_cm)); new_cy = int(cy * new_cx / cx)
+            ext.set("cx", str(new_cx)); ext.set("cy", str(new_cy))
+            for a_ext in d.findall(".//{http://schemas.openxmlformats.org/drawingml/2006/main}ext"):
+                if a_ext.get("cx"):
+                    a_ext.set("cx", str(new_cx)); a_ext.set("cy", str(new_cy))
 
 
 def sections_and_page_numbers(doc):

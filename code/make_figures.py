@@ -86,7 +86,7 @@ def architecture():
     vis = box(ax, 3.7, 6.35, 3.7, 2.4, "Vision module\n\nMediaPipe face landmarks\nEAR · MAR · PERCLOS\nhead pose\n"
               "CNN eye-state classifier")
     sen = box(ax, 3.7, 3.35, 1.7, 1.9, "Sensor\nmodule\n\n1 Hz reading,\nthreshold\nevents", fs=8)
-    risk = box(ax, 5.7, 3.35, 1.7, 1.9, "Risk\nassessment\nmodule\n\nlevels 0–3\n(Table 2.3)", fc="#fffde7", fs=8)
+    risk = box(ax, 5.7, 3.35, 1.7, 1.9, "Risk\nassessment\nmodule\n\nlevels 0–3\n(Table 11)", fc="#fffde7", fs=8)
     loc = box(ax, 3.7, 0.75, 3.7, 1.25, "Local alert module\nsound · screen warning")
 
     layer(ax, 8.0, 0.3, 2.5, 9.6, "3. Network\nlayer", C_NET)
@@ -218,17 +218,17 @@ def flowchart():
     s1 = proc(12.25, "1. Capture frame from camera (640×480)")
     s2 = proc(11.2, "2. MediaPipe Face Landmarker → 478 landmarks")
     d1 = decision(9.75, "Face found?")
-    s3 = proc(8.45, "3. EAR (1.1), MAR (1.2), head pose (solvePnP)")
+    s3 = proc(8.45, "3. EAR (1), MAR (2), head pose (solvePnP)")
     s4 = proc(7.4, "4. Crop eyes → CNN → P(closed)")
     d2 = decision(5.95, "Calibrated?")
-    s5 = proc(4.6, "5. Fusion rule (2.1): eyes closed?")
+    s5 = proc(4.6, "5. Fusion rule (3): eyes closed?")
     s6 = proc(3.3, "6. Temporal analysis: closure time,\nPERCLOS, yawns, look-away time", h=0.95)
-    s7 = proc(1.85, "7. Risk assessment (Table 2.3) with latest\nIoT sensor data; publish state (MQTT)",
+    s7 = proc(1.85, "7. Risk assessment (Table 11) with latest\nIoT sensor data; publish state (MQTT)",
               fc="#fffde7", h=0.95)
     d3 = decision(0.05, "New alert?")
 
     miss = box(ax, 7.75, 9.7, 2.3, 1.35, "Face-missing timer;\nlook-away continues\nif the head was\nturned away", fs=7.5)
-    cal = box(ax, 7.75, 5.95, 2.3, 1.25, "Collect EAR, yaw,\npitch; after 5 s:\nthreshold (2.2)", fs=7.5)
+    cal = box(ax, 7.75, 5.95, 2.3, 1.25, "Collect EAR, yaw,\npitch; after 5 s:\nthreshold (4)", fs=7.5)
     alarm = box(ax, 7.75, -0.15, 2.3, 1.6, "Local alarm;\npublish alert\n(MQTT, QoS 2);\nTelegram if\nlevel ≥ 2", fs=7.5,
                 fc="#ffebee")
 
