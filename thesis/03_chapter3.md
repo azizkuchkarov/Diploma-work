@@ -4,7 +4,7 @@
 
 The prototype of the intelligent driver safety monitoring system was implemented in the Python 3.11 programming language using the tools listed in Table 14. The source code consists of about 2,000 lines and is organised as a package of reusable modules (`dms`) and several executable programs, each of which corresponds to one component of the architecture shown in Figure 2. The structure of the project is given in Table 16.
 
-**Table 16. Structure of the software**
+**Table 16. Structure of the software. Data was obtained by the author – A.K.**
 
 | File | Architecture layer | Purpose |
 |---|---|---|
@@ -29,11 +29,11 @@ The prototype of the intelligent driver safety monitoring system was implemented
 
 **Vision module.** The main loop of the in-vehicle unit (`vehicle_unit.py`) captures a frame from the camera, mirrors it and passes it to the feature extraction function. The function detects 478 facial landmarks with MediaPipe, computes EAR, MAR and head angles and, if the CNN model is available, crops both eyes and computes the probability that they are closed. The calculation of the Eye Aspect Ratio directly implements formula (1) (Figure 7).
 
-![Figure 7. Calculation of the Eye Aspect Ratio. Screenshot by the author – A.K.](figures/code_ear.png)
+![Figure 7. Calculation of the Eye Aspect Ratio. Data was obtained by the author – A.K.](figures/code_ear.png)
 
 The features are passed to the `DriverStateTracker` class, which performs calibration during the first 5 seconds (formula 4) and then, for each frame, applies the fusion rule (3) (Figure 8).
 
-![Figure 8. Implementation of the fusion rule. Screenshot by the author – A.K.](figures/code_fusion.png)
+![Figure 8. Implementation of the fusion rule. Data was obtained by the author – A.K.](figures/code_fusion.png)
 
 The tracker keeps the time of the beginning of the current eye closure, mouth opening and head turn, a sliding 60-second history of eye states for PERCLOS and a list of recent yawns, and returns a `VisualState` object containing all indicators and the current visual state (`ALERT`, `EYES_CLOSED`, `YAWNING`, `LOOKING_AWAY`, `FACE_NOT_VISIBLE`). Eye closure is evaluated only when the head is turned towards the road, because when the head is strongly rotated the eye landmarks become unreliable.
 
@@ -43,7 +43,7 @@ The tracker keeps the time of the beginning of the current eye closure, mouth op
 
 **Sensor simulator.** The `sensor_simulator.py` program models the vehicle and the driver and publishes a sensor message once per second in the format of Section 2.6. The vehicle moves along a closed route through the centre of Tashkent at a speed of 50–70 km/h, the GPS coordinates are calculated by interpolating between route points, and the accelerometer and other values include random noise and occasional hard braking events (about −0.5 g), which must not be mistaken for a crash. Five scenarios are supported (Table 17). The scenario can be switched at any moment from the dashboard via the MQTT topic `dms/{vehicle_id}/sim/control`.
 
-**Table 17. Scenarios of the sensor simulator**
+**Table 17. Scenarios of the sensor simulator. Data was obtained by the author – A.K.**
 
 | Scenario | Simulated behaviour | Expected reaction |
 |---|---|---|
@@ -61,11 +61,11 @@ Alerts are generated at three levels, which corresponds to the multi-level schem
 
 **Local warning.** The `LocalAlarm` class plays a short sound signal when a new Warning-level condition appears and a repeating signal every second while the risk level is Danger or Emergency. On the laptop the system sounds of macOS are used; on a Raspberry Pi the same class would control the buzzer through a GPIO output. In addition, the video window displays a coloured bar with the current risk level and the list of active reasons (Figure 9). The local warning does not depend on the network connection, which satisfies requirement NFR-4.
 
-![Figure 9. Video window of the in-vehicle unit: facial landmarks, indicators and risk level. Screenshot by the author – A.K.](figures/fig3_1_video.png)
+![Figure 9. Video window of the in-vehicle unit: facial landmarks, indicators and risk level. Data was obtained by the author – A.K.](figures/fig3_1_video.png)
 
 **Remote notification.** Each new alert is published by the in-vehicle unit to the topic `dms/{vehicle_id}/alerts` with QoS 2. The server stores it in the `events` table and, if its level is 2 or higher, passes it to the notification service, which sends a message to the contact person via the Telegram Bot API. To avoid delaying the processing of MQTT messages, sending is performed in a separate thread through a queue. After successful delivery the `notified` field of the event is set to 1. An example of a message is shown in Figure 10.
 
-![Figure 10. Example of a Telegram notification. Screenshot by the author – A.K.](figures/code_telegram.png)
+![Figure 10. Example of a Telegram notification. Data was obtained by the author – A.K.](figures/code_telegram.png)
 
 The link opens the location of the vehicle on a map on the recipient's phone. To connect a real Telegram account, it is enough to create a bot through @BotFather and set the `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` environment variables; without them the service works in a test mode in which the messages are written to the log.
 
@@ -75,7 +75,7 @@ The monitoring dashboard ("DriverGuard") is a single-page web application throug
 
 **Backend.** At start-up the backend subscribes to all MQTT topics of the fleet (`dms/+/+`) and keeps the latest message of each type for every vehicle in memory. Every incoming message is immediately forwarded to all connected browsers over a **WebSocket** connection, so the page is updated as soon as data appears, without periodic reloading. In addition, the backend provides a small REST API (Table 18), through which the page loads the recent history when it is opened, the list of events and the statistics, and through which the operator controls the sensor simulator.
 
-**Table 18. REST API of the dashboard backend**
+**Table 18. REST API of the dashboard backend. Data was obtained by the author – A.K.**
 
 | Method and path | Purpose |
 |---|---|
@@ -104,7 +104,7 @@ The delay of delivering a message from the MQTT broker to the browser through th
 
 When designing the interface, the following principles of data visualisation were applied. The four risk levels are shown with a fixed status palette (green, yellow, orange, red) and are always accompanied by an icon and a text label, so that the meaning never depends on colour alone, which is important for colour-blind users. Each chart shows one quantity on one axis — no chart has two vertical scales — and the charts share a common time axis, so that, for example, a drop of EAR can be compared directly with the change of heart rate at the same moment. The telemetry has an equivalent table view. The dark theme uses its own colour steps chosen for a dark background rather than a simple inversion. The layout adapts to the screen width, so the dashboard can also be opened on a smartphone. All libraries (ECharts, Leaflet) are stored with the project, so the dashboard works without an Internet connection; only the map tiles require it.
 
-![Figure 11. Monitoring dashboard during the crash scenario: risk level 3 (Emergency), sensor tiles, live telemetry and the vehicle's location. Screenshot by the author – A.K.](figures/fig3_2_dashboard.png)
+![Figure 11. Monitoring dashboard during the crash scenario: risk level 3 (Emergency), sensor tiles, live telemetry and the vehicle's location. Data was obtained by the author – A.K.](figures/fig3_2_dashboard.png)
 
 The whole prototype is started with a single script, `run_demo.sh`, which launches the MQTT broker, the server, the sensor simulator, the dashboard (http://localhost:8080) and the in-vehicle unit.
 
@@ -123,7 +123,7 @@ The MRL Eye Dataset contains 84,898 infrared images of the eyes of 37 people. Th
 | Test | 7 | 7,926 | 3,314 | 4,612 |
 | **Total** | **37** | **84,898** | **42,952** | **41,946** |
 
-![Figure 12. Examples of open (top) and closed (bottom) eye images from the MRL Eye Dataset. Images from the MRL Eye Dataset (Fusek, 2018)](figures/fig3_3_mrl_samples.png)
+![Figure 12. Examples of open (top) and closed (bottom) eye images from the MRL Eye Dataset (Fusek, 2018)](figures/fig3_3_mrl_samples.png)
 
 The model was trained on the laptop's CPU (Apple M1 Pro) in two stages: 4 epochs with the frozen MobileNetV2 base (learning rate 10⁻³) and 4 epochs of fine-tuning the upper 40 layers (learning rate 10⁻⁴), with a batch size of 128. Training took 5 minutes 51 seconds. The model with the best validation accuracy was saved. The training curves are shown in Figure 13: during fine-tuning the validation accuracy increased from 93.8% to 96.2% (epoch 7), after which signs of overfitting appeared (epoch 8).
 
@@ -156,7 +156,7 @@ It should also be noted that the MRL images were recorded with infrared cameras,
 
 **Methodology.** To evaluate the vision module under real conditions, a guided experiment was developed (`experiment.py`). The participant sits in front of the laptop camera as a driver would, and the program gives voice and on-screen instructions according to a fixed protocol, while recording every frame with the instruction active at that moment. This makes it possible to compare the reaction of the system with the known "ground truth" — what the participant was asked to do and when. The protocol consists of 41 steps (Table 21) and takes about 5 minutes.
 
-**Table 21. Protocol of the experiment**
+**Table 21. Protocol of the experiment. Data was obtained by the author – A.K.**
 
 | Stage | What the participant does | Repetitions | Expected reaction of the system |
 |---|---|---|---|
@@ -198,9 +198,9 @@ The time from the onset of the behaviour to the alert is measured from the first
 
 The analysis of the trials that were not detected showed the following:
 
-- *Yawning, trial 3*: the mouth was open beyond the MAR threshold of 0.6 for only 0.66 s, which is shorter than the 1.5 s required for a yawn, so the absence of an alert is correct.
-- *Looking away, trial 1*: the participant turned the head 3.8 s after the instruction, and the head was turned for only 2.7 s before the end of the observation window, less than the 3 s threshold.
-- *Looking away, trials 4 and 6*: the head was turned so far (more than 75°) that the face was seen in profile and MediaPipe lost it in 32–49% of the frames. In the version of the tracker used during the experiment, the loss of the face interrupted the "looking away" timer, so the timer never reached 3 s. This is a real shortcoming of the algorithm: a driver who has turned so far that the face is no longer visible is even more distracted. The tracker was corrected: if the face is lost while the head is turned away, the look-away episode continues. Replaying the recorded data with the corrected algorithm gives 5 of 6 detected trials; the only remaining miss is trial 1, in which the participant did not perform the action for long enough.
+1. *Yawning, trial 3*: the mouth was open beyond the MAR threshold of 0.6 for only 0.66 s, which is shorter than the 1.5 s required for a yawn, so the absence of an alert is correct.
+2. *Looking away, trial 1*: the participant turned the head 3.8 s after the instruction, and the head was turned for only 2.7 s before the end of the observation window, less than the 3 s threshold.
+3. *Looking away, trials 4 and 6*: the head was turned so far (more than 75°) that the face was seen in profile and MediaPipe lost it in 32–49% of the frames. In the version of the tracker used during the experiment, the loss of the face interrupted the "looking away" timer, so the timer never reached 3 s. This is a real shortcoming of the algorithm: a driver who has turned so far that the face is no longer visible is even more distracted. The tracker was corrected: if the face is lost while the head is turned away, the look-away episode continues. Replaying the recorded data with the corrected algorithm gives 5 of 6 detected trials; the only remaining miss is trial 1, in which the participant did not perform the action for long enough.
 
 **False alarms.** During the minute of normal driving the participant blinked 17 times (median blink duration 233 ms, maximum 501 ms); none of these blinks caused an eye-closure alert. However, the recorded data revealed one false *Drowsiness* warning lasting about 14 s (43.7–57.4 s), which also triggered the *Repeated warnings* escalation. The analysis showed two causes. First, the PERCLOS indicator was calculated from the eye state after bridging short interruptions (Section 3.4.2, pilot experiment, item 2); this bridging lengthened each blink by up to 0.2 s and raised PERCLOS from the real 9.9% to 16.5%, above the 15% threshold. By definition, PERCLOS must be calculated from the per-frame eye state, so the bridging was removed from its calculation. Second, when PERCLOS fluctuated around the threshold, each crossing was counted as a new warning, and three such crossings within a few seconds triggered the escalation. Now a new warning episode is counted only if no warning was active during the previous 5 s. With both corrections, which are covered by unit tests (17 tests in total), the maximum PERCLOS during normal driving in the recorded data is 9.3%, and no false alarms remain.
 
@@ -297,7 +297,7 @@ With the assumptions in Table 27, the total annual cost of the system for one ve
 
 $$N_{min} = \frac{2133}{C}$$
 
-*Equation 5. Minimum number of prevented accidents for the system to pay for itself*
+*Equation 5. Minimum number of prevented accidents for the system to pay for itself. Equation was derived by the author – A.K.*
 
 accidents per year in the fleet. For example, if the average cost of an accident with injuries and vehicle damage is 5,000 USD, it is enough to prevent **one accident in two years** for the whole fleet of 20 vehicles. Given that drowsiness contributes to about 9.5% of all crashes (Owens et al., 2018) and distraction to a significant share of the rest, this condition is realistic for professional drivers who spend many hours a day behind the wheel. Additional benefits include faster arrival of help after a crash thanks to the automatic message with coordinates, objective data for fleet managers about drivers' fatigue, which can be used to plan working hours, and possible discounts on insurance.
 
@@ -321,7 +321,7 @@ Thus, the **working hypothesis is confirmed** for the conditions of the experime
 
 Table 28 compares the developed prototype with recent research prototypes (Section 1.5) and with commercial systems (Section 1.2). The comparison is qualitative. The accuracy values reported in different works were obtained on different data and with different splits, so they cannot be compared directly.
 
-**Table 28. Comparison of the developed prototype with analogues**
+**Table 28. Comparison of the developed prototype with analogues. Data was obtained by the author – A.K.**
 
 | Criterion | Research prototypes (Jahan et al., 2023; Florez et al., 2023; Safarov et al., 2023) | Commercial built-in and fleet systems | Developed prototype |
 |---|---|---|---|
@@ -359,7 +359,7 @@ The **limitations** of the work, which also define the threats to the validity o
 
 These limitations do not change the main conclusion, but they determine the directions of further work. The first direction is a benchmark on the Raspberry Pi 5 with real sensors and an infrared camera. It should measure the frame rate, the end-to-end latency, the processor load and temperature, and the accuracy for several variants of the classifier (different widths of MobileNetV2, 8-bit quantisation with TensorFlow Lite), so that the best balance between accuracy and latency can be chosen. The second direction is a test in difficult conditions: at night with infrared illumination, under changing cabin lighting and with eyeglasses and sunglasses. The third direction is an experiment with a group of drivers in a driving simulator or a real vehicle, and an evaluation on a dataset with natural drowsiness, such as UTA-RLDD (Ghoddoosian et al., 2019).
 
-## Conclusions on Chapter 3
+## 3.7. Conclusions on Chapter 3
 
 1. A software prototype of the system was implemented in Python. It consists of an in-vehicle unit, a sensor simulator, a server with a database and a notification service, and a real-time web dashboard. Its algorithms are covered by 17 unit tests.
 2. The CNN eye state classifier based on MobileNetV2 reached an accuracy of 89.2%, an F1-score of 90.6% and a ROC AUC of 0.951 on people not seen during training. Compiling the model reduced its inference time from 43 ms to 3.1 ms.

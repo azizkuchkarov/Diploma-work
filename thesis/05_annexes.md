@@ -1,6 +1,6 @@
 # ANNEXES
 
-## Annex A: Sun'iy intellekt va IoT asosida haydovchilar uchun intellektual xavfsizlik monitoringi tizimi
+## Annex A: IoT va SI asosidagi haydovchilar xavfsizligini intellektual monitoring qilish tizimi
 
 **ANNOTATSIYA**
 
@@ -20,7 +20,7 @@ Tizimning **asosiy ko'rsatkichlari**: bitta avtomobil uchun apparat qismi narxi 
 
 The work on the master's qualification project was carried out according to the plan in Table 29.
 
-**Table 29. Plan of the master's qualification project**
+**Table 29. Plan of the master's qualification project. Data was obtained by the author – A.K.**
 
 | No. | Stage | Result | Period |
 |---|---|---|---|

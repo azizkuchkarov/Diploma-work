@@ -42,12 +42,12 @@ Methods for detecting the driver's dangerous state are usually divided into thre
 
 Several **commercial systems** have been developed by automobile manufacturers and technology companies:
 
-- **Volvo Driver Alert Control** (introduced in 2007) uses a forward-facing camera to monitor the vehicle's position relative to lane markings and warns the driver when the driving becomes uneven.
-- **Mercedes-Benz Attention Assist** (introduced in 2009) builds an individual profile of the driver's steering behaviour during the first minutes of a trip and then detects deviations from this profile typical of fatigue; when fatigue is detected, a coffee-cup symbol and an audible warning recommend a break.
-- **Bosch Driver Drowsiness Detection** uses data from the electric power steering angle sensor to detect characteristic steering patterns of a tired driver.
-- **Subaru DriverFocus** uses an infrared camera on the dashboard to recognise the driver's face and detect signs of fatigue and distraction.
-- **General Motors Super Cruise** and other partially automated driving systems use an infrared driver-facing camera to make sure that the driver keeps watching the road while the system steers the vehicle.
-- **Seeing Machines Guardian** is an aftermarket system for commercial fleets that uses a camera to detect microsleeps and distraction, alerts the driver with sound and seat vibration, and sends video clips of dangerous events to a 24/7 monitoring centre.
+1. **Volvo Driver Alert Control** (introduced in 2007) uses a forward-facing camera to monitor the vehicle's position relative to lane markings and warns the driver when the driving becomes uneven.
+2. **Mercedes-Benz Attention Assist** (introduced in 2009) builds an individual profile of the driver's steering behaviour during the first minutes of a trip and then detects deviations from this profile typical of fatigue; when fatigue is detected, a coffee-cup symbol and an audible warning recommend a break.
+3. **Bosch Driver Drowsiness Detection** uses data from the electric power steering angle sensor to detect characteristic steering patterns of a tired driver.
+4. **Subaru DriverFocus** uses an infrared camera on the dashboard to recognise the driver's face and detect signs of fatigue and distraction.
+5. **General Motors Super Cruise** and other partially automated driving systems use an infrared driver-facing camera to make sure that the driver keeps watching the road while the system steers the vehicle.
+6. **Seeing Machines Guardian** is an aftermarket system for commercial fleets that uses a camera to detect microsleeps and distraction, alerts the driver with sound and seat vibration, and sends video clips of dangerous events to a 24/7 monitoring centre.
 
 The importance of such systems is recognised at the regulatory level. The European Union's General Safety Regulation (EU) 2019/2144 made the *Driver Drowsiness and Attention Warning* (DDAW) system mandatory for new vehicle types from July 2022 and for all new vehicles from July 2024, and the *Advanced Driver Distraction Warning* (ADDW) system mandatory for new types from July 2024 and for all new vehicles from July 2026 (European Parliament & Council of the European Union, 2019). The European New Car Assessment Programme (Euro NCAP) also awards points for driver monitoring in its safety ratings.
 
@@ -55,7 +55,7 @@ The importance of such systems is recognised at the regulatory level. The Europe
 
 Table 1 compares the main approaches.
 
-**Table 1. Comparison of existing driver monitoring approaches**
+**Table 1. Comparison of existing driver monitoring approaches. Data was obtained by the author – A.K.**
 
 | Criterion | Vehicle-based (Volvo, Mercedes, Bosch) | Physiological (EEG/ECG) | Camera-based commercial (Subaru, Seeing Machines) | Proposed system |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@ In transport, IoT is used in fleet management and vehicle tracking, remote diagn
 
 **Sensors.** Table 2 lists the sensors relevant to a driver monitoring system.
 
-**Table 2. Sensors for the driver monitoring system**
+**Table 2. Sensors for the driver monitoring system. Data was obtained by the author – A.K.**
 
 | Sensor | Example module | Measured parameter | Purpose in the system |
 |---|---|---|---|
@@ -107,17 +107,17 @@ In transport, IoT is used in fleet management and vehicle tracking, remote diagn
 
 **Controllers.** Three classes of devices are commonly used in IoT prototypes:
 
-- **Arduino** (for example, Arduino Uno based on the ATmega328P microcontroller) — a simple and inexpensive platform for reading sensors and controlling actuators, but too weak for image processing and without built-in network connectivity.
-- **ESP32** — a low-cost microcontroller with integrated Wi-Fi and Bluetooth, well suited for collecting sensor data and sending it to the network, but not powerful enough for real-time deep learning on video.
-- **Raspberry Pi** (4 or 5) — a single-board computer running Linux, with a quad-core ARM processor, a camera interface, USB, Wi-Fi and GPIO pins. It can run Python, OpenCV and lightweight neural networks in real time, which makes it the most suitable choice for the central unit of a driver monitoring system.
+1. **Arduino** (for example, Arduino Uno based on the ATmega328P microcontroller) — a simple and inexpensive platform for reading sensors and controlling actuators, but too weak for image processing and without built-in network connectivity.
+2. **ESP32** — a low-cost microcontroller with integrated Wi-Fi and Bluetooth, well suited for collecting sensor data and sending it to the network, but not powerful enough for real-time deep learning on video.
+3. **Raspberry Pi** (4 or 5) — a single-board computer running Linux, with a quad-core ARM processor, a camera interface, USB, Wi-Fi and GPIO pins. It can run Python, OpenCV and lightweight neural networks in real time, which makes it the most suitable choice for the central unit of a driver monitoring system.
 
 **Communication technologies.** Inside the vehicle, sensors are connected to the controller via wired interfaces (I²C, UART, GPIO) or Bluetooth. For communication with the server, the vehicle must use a cellular network (a GSM/4G modem or a smartphone hotspot), since Wi-Fi is available only in parking areas.
 
 **Application-level protocols.** The most widely used IoT messaging protocols are:
 
-- **HTTP/REST** — a universal request–response protocol of the web. It is simple and widely supported, but has a large header overhead and is not designed for continuous streams of small messages from many devices.
-- **MQTT (Message Queuing Telemetry Transport)** — a lightweight publish/subscribe messaging protocol standardised by OASIS (OASIS, 2019). Devices (*publishers*) send messages to named *topics* on a central server called a *broker*, and any interested clients (*subscribers*) receive all messages from the topics they have subscribed to. Publishers and subscribers do not need to know about each other. MQTT has a minimal header of only 2 bytes, works over TCP, supports three levels of delivery guarantee (QoS 0 — at most once, QoS 1 — at least once, QoS 2 — exactly once), keeps a persistent connection and supports "last will" messages that notify subscribers when a device disconnects unexpectedly. These features make MQTT well suited for vehicles with unstable mobile connectivity.
-- **CoAP (Constrained Application Protocol)** — a lightweight REST-like protocol over UDP designed for very constrained devices.
+1. **HTTP/REST** — a universal request–response protocol of the web. It is simple and widely supported, but has a large header overhead and is not designed for continuous streams of small messages from many devices.
+2. **MQTT (Message Queuing Telemetry Transport)** — a lightweight publish/subscribe messaging protocol standardised by OASIS (OASIS, 2019). Devices (*publishers*) send messages to named *topics* on a central server called a *broker*, and any interested clients (*subscribers*) receive all messages from the topics they have subscribed to. Publishers and subscribers do not need to know about each other. MQTT has a minimal header of only 2 bytes, works over TCP, supports three levels of delivery guarantee (QoS 0 — at most once, QoS 1 — at least once, QoS 2 — exactly once), keeps a persistent connection and supports "last will" messages that notify subscribers when a device disconnects unexpectedly. These features make MQTT well suited for vehicles with unstable mobile connectivity.
+3. **CoAP (Constrained Application Protocol)** — a lightweight REST-like protocol over UDP designed for very constrained devices.
 
 **Cloud and server platforms.** Collected data can be stored and visualised using IoT platforms such as ThingSpeak, Google Firebase, AWS IoT Core, Microsoft Azure IoT Hub, or a self-hosted server with an MQTT broker (for example, Eclipse Mosquitto), a database and a web dashboard. Notification of users can be implemented via SMS, e-mail, push notifications or messenger bots (for example, the Telegram Bot API, which is free and widely used in Uzbekistan).
 
@@ -144,7 +144,7 @@ A vision-based driver monitoring system usually performs the following processin
 
 $$EAR = \frac{\lVert p_2 - p_6 \rVert + \lVert p_3 - p_5 \rVert}{2\,\lVert p_1 - p_4 \rVert}$$
 
-*Equation 1. Eye Aspect Ratio*
+*Equation 1. Eye Aspect Ratio (Soukupová & Čech, 2016)*
 
 The numerator is the sum of the two vertical distances between the eyelids and the denominator is the horizontal width of the eye. When the eye is open, EAR is approximately constant (typically about 0.25–0.35, depending on the person); when the eye closes, it quickly drops toward zero. Because it is a ratio, EAR does not depend on the distance between the face and the camera. The values for the left and right eyes are usually averaged. A blink is a short drop of EAR lasting a few frames, while drowsiness is indicated by EAR remaining below a threshold (for example, 0.2–0.25) for a longer period, for example more than 1–2 seconds.
 
@@ -158,7 +158,7 @@ The six landmarks and the behaviour of EAR are illustrated in Figure 1: when the
 
 $$MAR = \frac{\lVert p_{top} - p_{bottom} \rVert}{\lVert p_{left} - p_{right} \rVert}$$
 
-*Equation 2. Mouth Aspect Ratio*
+*Equation 2. Mouth Aspect Ratio. Equation was derived by the author – A.K.*
 
 A yawn is detected when MAR exceeds a threshold for a sufficiently long time (to distinguish it from speech). An increase in yawning frequency is an early sign of drowsiness.
 
@@ -172,7 +172,7 @@ Training a deep network from scratch requires a large dataset and significant co
 
 **Datasets.** Training and evaluating AI models requires labelled data. The most widely used public datasets for driver drowsiness and distraction are listed in Table 3.
 
-**Table 3. Public datasets for driver state detection**
+**Table 3. Public datasets for driver state detection (Abtahi et al., 2014; Fusek, 2018; Ghoddoosian et al., 2019; State Farm, 2016; Weng et al., 2017)**
 
 | Dataset | Content | Use |
 |---|---|---|
@@ -184,7 +184,7 @@ Training a deep network from scratch requires a large dataset and significant co
 
 Table 4 compares the AI methods considered.
 
-**Table 4. Comparison of methods for detecting the driver's state from video**
+**Table 4. Comparison of methods for detecting the driver's state from video. Data was obtained by the author – A.K.**
 
 | Method | Advantages | Disadvantages |
 |---|---|---|
@@ -210,7 +210,7 @@ The methods described in Section 1.4 were introduced over a long period of time.
 
 Table 5 summarises the analysed works.
 
-**Table 5. Recent research on driver state detection (2020–2024)**
+**Table 5. Recent research on driver state detection (2020–2024). Data was obtained by the author – A.K.**
 
 | Work | Approach | Data | Limitation relevant to this thesis |
 |---|---|---|---|
@@ -248,7 +248,7 @@ Table 5 summarises the analysed works.
 
 **RQ3.** Does the edge-based IoT architecture with MQTT deliver the correct reaction of the multi-level risk model to sensor events, with a low delay and a low volume of transmitted data?
 
-## Conclusions on Chapter 1
+## 1.6. Conclusions on Chapter 1
 
 1. The analysis showed that the human factor is the main cause of road accidents, and that drowsiness, distraction, alcohol impairment and sudden health problems are among the most dangerous states of the driver. These states have measurable external and physiological signs, which makes automatic detection possible.
 2. Existing driver monitoring systems are either built into new expensive vehicles or are costly professional fleet solutions; most of them detect only one type of dangerous state and do not notify third parties. This confirms the need for a low-cost, universal, multi-sensor system with remote notification.

@@ -4,7 +4,7 @@
 
 Based on the analysis carried out in Chapter 1, the requirements for the intelligent driver safety monitoring system were formulated. They are divided into functional requirements, which describe what the system must do, and non-functional requirements, which describe the quality characteristics of the system.
 
-**Table 6. Functional requirements for the system**
+**Table 6. Functional requirements for the system. Data was obtained by the author – A.K.**
 
 | No. | Requirement |
 |---|---|
@@ -19,7 +19,7 @@ Based on the analysis carried out in Chapter 1, the requirements for the intelli
 | FR-9 | The system must transmit sensor data and events to a server via the MQTT protocol. |
 | FR-10 | The system must store events in a database and display the current state, sensor readings and event history on a monitoring dashboard. |
 
-**Table 7. Non-functional requirements for the system**
+**Table 7. Non-functional requirements for the system. Data was obtained by the author – A.K.**
 
 | No. | Requirement |
 |---|---|
@@ -44,20 +44,20 @@ The system consists of the following layers and modules.
 
 **2. Edge layer (in-vehicle unit).** This is the central computing unit installed in the vehicle (a Raspberry Pi in the target hardware configuration; a laptop in the prototype). It runs four software modules:
 
-- **Vision module** — captures frames from the camera, detects facial landmarks, calculates EAR, MAR, PERCLOS and head pose angles, runs the CNN eye state classifier and determines the visual state of the driver (alert, eyes closed, yawning, distracted, face not visible).
-- **Sensor module** — reads data from the IoT sensors at a fixed interval (1 Hz) and detects threshold events: abnormal heart rate, alcohol detected, crash detected.
-- **Risk assessment module** — combines visual and sensor events and determines the current risk level of the driver according to the rules described in Section 2.5.
-- **Local alert module** — activates the buzzer and displays a warning on the screen. It is triggered directly in the vehicle, without waiting for a response from the server, which satisfies requirements NFR-2 and NFR-4.
+1. **Vision module** — captures frames from the camera, detects facial landmarks, calculates EAR, MAR, PERCLOS and head pose angles, runs the CNN eye state classifier and determines the visual state of the driver (alert, eyes closed, yawning, distracted, face not visible).
+2. **Sensor module** — reads data from the IoT sensors at a fixed interval (1 Hz) and detects threshold events: abnormal heart rate, alcohol detected, crash detected.
+3. **Risk assessment module** — combines visual and sensor events and determines the current risk level of the driver according to the rules described in Section 2.5.
+4. **Local alert module** — activates the buzzer and displays a warning on the screen. It is triggered directly in the vehicle, without waiting for a response from the server, which satisfies requirements NFR-2 and NFR-4.
 
 **3. Network layer.** The in-vehicle unit publishes sensor readings, the visual state and risk events as MQTT messages. In the vehicle, the connection to the Internet is provided by a 4G modem or the driver's smartphone acting as a Wi-Fi hotspot. The lightweight MQTT protocol with QoS levels and persistent sessions ensures reliable delivery over unstable mobile connections.
 
 **4. Application layer.** On the server side, the following components operate:
 
-- **MQTT broker** (Eclipse Mosquitto) — receives messages from vehicles and distributes them to subscribers;
-- **Data logger** — subscribes to all topics and stores readings and events in the database;
-- **Database** (SQLite in the prototype; PostgreSQL can be used for a fleet) — stores sensor readings, events and alert history;
-- **Notification service** — subscribes to alert topics and sends messages to contact persons via the Telegram Bot API;
-- **Monitoring dashboard** — a web application that displays the current risk level, the visual indicators, sensor readings in charts, the vehicle's location on a map and the event history.
+1. **MQTT broker** (Eclipse Mosquitto) — receives messages from vehicles and distributes them to subscribers.
+2. **Data logger** — subscribes to all topics and stores readings and events in the database.
+3. **Database** (SQLite in the prototype; PostgreSQL can be used for a fleet) — stores sensor readings, events and alert history.
+4. **Notification service** — subscribes to alert topics and sends messages to contact persons via the Telegram Bot API.
+5. **Monitoring dashboard** — a web application that displays the current risk level, the visual indicators, sensor readings in charts, the vehicle's location on a map and the event history.
 
 **5. Users.** The driver receives local warnings; relatives or a fleet dispatcher receive Telegram notifications and can view the dashboard; in emergency situations, a message with coordinates is sent to the emergency contact.
 
@@ -67,7 +67,7 @@ The use of a publish/subscribe architecture makes the system loosely coupled: th
 
 The target hardware configuration of the in-vehicle unit was chosen according to the criteria of sufficient computing power for real-time video analysis, low cost and availability. The components and their approximate cost are listed in Table 8.
 
-**Table 8. Hardware components of the in-vehicle unit (target configuration)**
+**Table 8. Hardware components of the in-vehicle unit (target configuration). Data was obtained by the author – A.K.**
 
 | Component | Model | Main characteristics | Approx. price, USD |
 |---|---|---|---|
@@ -103,7 +103,7 @@ The vision module processes each frame from the camera according to the algorith
 
 **Step 3. Calculation of geometric indicators.** The landmarks of the MediaPipe face mesh listed in Table 9 are used.
 
-**Table 9. MediaPipe landmarks used to calculate the indicators**
+**Table 9. MediaPipe landmarks used to calculate the indicators. Data was obtained by the author – A.K.**
 
 | Indicator | Landmark indices |
 |---|---|
@@ -120,16 +120,16 @@ EAR is calculated for each eye using formula (1), and the average value of both 
 
 $$closed = \big(EAR < T_{EAR}\big) \;\lor\; \big(P_{CNN}(closed) > 0.5 \;\land\; EAR < 1.2\,T_{EAR}\big)$$
 
-*Equation 3. Fusion rule for the decision about eye closure*
+*Equation 3. Fusion rule for the decision about eye closure. Equation was derived by the author – A.K.*
 
 that is, either the geometric indicator unambiguously shows closure, or the neural network detects closure and the geometric indicator is close to the threshold. This rule reduces both false alarms from the CNN (for example, when the eye region is cropped inaccurately) and missed closures from EAR (for example, with narrow eyes, when the open-eye EAR is low).
 
 **Step 6. Temporal analysis.** The following quantities are maintained over time:
 
-- the duration of continuous eye closure, *t_closed*; closure longer than 1.5 s is classified as **microsleep warning**, longer than 3 s — as **microsleep danger**;
-- **PERCLOS** — the proportion of closed-eye frames in a sliding window of the last 60 s; values above 0.15 indicate drowsiness and above 0.30 indicate severe drowsiness;
-- the number of **yawns** in the last 5 minutes; a yawn is registered when MAR exceeds the threshold for at least 1.5 s; three or more yawns indicate fatigue;
-- the duration of **looking away** from the road (|yaw| > 30° or |pitch| > 20°); more than 3 s is classified as distraction. If the face is lost while the head is turned away (profile view), the look-away episode continues.
+1. the duration of continuous eye closure, *t_closed*; closure longer than 1.5 s is classified as **microsleep warning**, longer than 3 s — as **microsleep danger**.
+2. **PERCLOS** — the proportion of closed-eye frames in a sliding window of the last 60 s; values above 0.15 indicate drowsiness and above 0.30 indicate severe drowsiness.
+3. the number of **yawns** in the last 5 minutes; a yawn is registered when MAR exceeds the threshold for at least 1.5 s; three or more yawns indicate fatigue.
+4. the duration of **looking away** from the road (|yaw| > 30° or |pitch| > 20°); more than 3 s is classified as distraction. If the face is lost while the head is turned away (profile view), the look-away episode continues.
 
 To make the duration measurements robust to noise, an episode of closed eyes is not interrupted by short gaps of up to 0.2 s in which the eyes appear open for one or a few frames (0.3 s for looking away and mouth opening); PERCLOS, by its definition, is calculated from the per-frame eye state without this bridging. Eye closure is not evaluated when the head is turned sideways (|yaw| > 30°), because the eye landmarks are unreliable in a profile view, but it is evaluated when the head is lowered, since closed eyes with the head dropping forward are a typical picture of a driver falling asleep.
 
@@ -137,13 +137,13 @@ To make the duration measurements robust to noise, an episode of closed eyes is 
 
 $$T_{EAR} = \max\big(0.15,\; 0.7 \cdot EAR_0\big).$$
 
-*Equation 4. Individual EAR threshold obtained during calibration*
+*Equation 4. Individual EAR threshold obtained during calibration. Equation was derived by the author – A.K.*
 
 The baseline head angles measured during calibration are subtracted from subsequent measurements, so that the position of the camera relative to the driver does not affect the detection of looking away.
 
 **Architecture of the CNN eye state classifier.** For eye state classification, a transfer learning approach based on MobileNetV2 (Sandler et al., 2018) was chosen. The architecture is shown in Table 10.
 
-**Table 10. Architecture of the eye state classifier**
+**Table 10. Architecture of the eye state classifier. Data was obtained by the author – A.K.**
 
 | Layer | Output size | Description |
 |---|---|---|
@@ -162,7 +162,7 @@ The width multiplier α = 0.35 reduces the size of the network to approximately 
 
 The risk assessment module combines events from the vision module and the sensor module and determines one of four risk levels. The rules are given in Table 11.
 
-**Table 11. Risk levels and system responses**
+**Table 11. Risk levels and system responses. Data was obtained by the author – A.K.**
 
 | Level | Name | Conditions (any of) | System response |
 |---|---|---|---|
@@ -179,7 +179,7 @@ To avoid repeated notifications, a **cooldown** period is applied: a remote noti
 
 **MQTT topic structure.** Each vehicle is identified by a unique identifier `{vehicle_id}`. The topic hierarchy is shown in Table 12.
 
-**Table 12. MQTT topics**
+**Table 12. MQTT topics. Data was obtained by the author – A.K.**
 
 | Topic | Publisher | Frequency | QoS | Content |
 |---|---|---|---|---|
@@ -193,15 +193,15 @@ QoS 0 is used for frequent telemetry, where the loss of a single message is not 
 
 **Message format.** Messages are encoded in JSON. An example of a sensor message is shown in Figure 5.
 
-![Figure 5. Example of a sensor message. Screenshot by the author – A.K.](figures/code_sensor_message.png)
+![Figure 5. Example of a sensor message. Data was obtained by the author – A.K.](figures/code_sensor_message.png)
 
 An example of an alert message is shown in Figure 6.
 
-![Figure 6. Example of an alert message. Screenshot by the author – A.K.](figures/code_alert_message.png)
+![Figure 6. Example of an alert message. Data was obtained by the author – A.K.](figures/code_alert_message.png)
 
 **Database.** The data logger stores data in a relational database. Its structure is shown in Table 13.
 
-**Table 13. Database structure**
+**Table 13. Database structure. Data was obtained by the author – A.K.**
 
 | Table | Fields | Purpose |
 |---|---|---|
@@ -214,7 +214,7 @@ An example of an alert message is shown in Figure 6.
 
 The software tools used to implement the system are listed in Table 14.
 
-**Table 14. Software tools**
+**Table 14. Software tools. Data was obtained by the author – A.K.**
 
 | Tool | Version | Purpose |
 |---|---|---|
@@ -239,7 +239,7 @@ The work follows the **design science** methodology for information systems and 
 
 The validation uses the empirical methods of software engineering described by Felderer and Travassos (2020). Each research question is tested by a separate method, as shown in Table 15.
 
-**Table 15. Methods for testing the research questions**
+**Table 15. Methods for testing the research questions. Data was obtained by the author – A.K.**
 
 | Question | Method | Data | Metrics | Acceptance criterion |
 |---|---|---|---|---|
@@ -249,7 +249,7 @@ The validation uses the empirical methods of software engineering described by F
 
 The experiments are designed so that their results can be checked and repeated. The dataset split is stored in a file and fixed by a random seed. The guided experiment is run by a program that gives the same instructions to every participant and stores the raw features of every frame. The analysis of the results is also performed by a program (Section 3.4.2). Unit tests check the algorithms independently of the experiments. The hypothesis is considered confirmed if the acceptance criteria of all three research questions are met. If a criterion is met only partly, this is stated explicitly, and the reasons are analysed in Section 3.6.
 
-## Conclusions on Chapter 2
+## 2.9. Conclusions on Chapter 2
 
 1. Functional and non-functional requirements for the intelligent driver safety monitoring system were defined, including requirements for real-time performance, autonomy, privacy and low cost.
 2. A four-layer architecture of the system was developed based on the IoT model and the edge computing principle: video is processed in the vehicle, and only events and numerical data are transmitted to the server via MQTT.

@@ -283,10 +283,10 @@ def lists_and_markers(doc):
             insert_field_list(doc, p, 'TOC \\o "1-3" \\h \\z \\u', heading_entries(doc), title="TABLE OF CONTENTS")
     for p in list(doc.paragraphs):
         if p.text.strip() == "LOFMARKER":
-            insert_field_list(doc, p, 'TOC \\h \\z \\t "Image Caption,1"',
+            insert_field_list(doc, p, 'TOC \\h \\z \\c "Figure"',
                               [(0, t) for t in caption_entries(doc, "Image Caption")])
         elif p.text.strip() == "LOTMARKER":
-            insert_field_list(doc, p, 'TOC \\h \\z \\t "Table Caption,1"',
+            insert_field_list(doc, p, 'TOC \\h \\z \\c "Table"',
                               [(0, t) for t in caption_entries(doc, "Table Caption")])
 
 
@@ -354,8 +354,6 @@ def style_tables(doc):
                 if i == 0:
                     cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
                 kind = cell_kind(cell.text) if i > 0 else col_kind[min(c, ncols - 1)]
-                if i > 0 and kind == "right" and col_kind[min(c, ncols - 1)] != "right":
-                    kind = "left"
                 for p in cell.paragraphs:
                     pf = p.paragraph_format
                     pf.first_line_indent = Cm(0); pf.left_indent = Cm(0)
@@ -363,6 +361,10 @@ def style_tables(doc):
                     pf.alignment = align[kind]
                     for r in p.runs:
                         r.font.size = Pt(FORMAT["table_size"])
+                        r.font.name = FORMAT["font"]   # also inline code (regulation: table text TNR 12)
+                        rpr = r._r.get_or_add_rPr()
+                        rs = rpr.find(qn("w:rStyle"))
+                        if rs is not None: rpr.remove(rs)
                         if i == 0: r.bold = True
 
 
@@ -439,10 +441,98 @@ def update_fields_on_open(doc):
     doc.settings.element.append(el)
 
 
+def demote_statement(doc):
+    """The statement of independent work is required by the regulation (3.3.6) but is not a
+    template section: keep it on its own page with a bold title, outside the table of contents."""
+    for p in doc.paragraphs:
+        if p.style.name == "Heading 1" and p.text.strip() == "STATEMENT OF INDEPENDENT WORK":
+            p.style = doc.styles["Contents Title"]
+
+
+def center_equations(doc):
+    """Display equations are centred (regulation 4.4.3)."""
+    M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
+    for p in doc.paragraphs:
+        paras = p._p.findall(f".//{M}oMathPara")
+        if not paras:
+            continue
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.first_line_indent = Cm(FORMAT["first_indent_cm"])
+        for mp in paras:
+            ppr = mp.find(f"{M}oMathParaPr")
+            if ppr is None:
+                ppr = OxmlElement("m:oMathParaPr"); mp.insert(0, ppr)
+            jc = ppr.find(f"{M}jc")
+            if jc is None:
+                jc = OxmlElement("m:jc"); ppr.append(jc)
+            jc.set(f"{M}val", "center")
+
+
+def seq_captions(doc):
+    """Captions use Word SEQ fields ("Figure {SEQ Figure}. ..."), so that Word builds the lists of
+    figures and tables from them and keeps the numbering consecutive."""
+    kinds = {"Image Caption": "Figure", "Table Caption": "Table", "Equation Caption": "Equation"}
+    for p in doc.paragraphs:
+        label = kinds.get(p.style.name)
+        if not label:
+            continue
+        m = re.match(rf"{label} (\d+)\.(.*)", p.text, re.S)
+        if not m:
+            continue
+        for r in list(p.runs):
+            r._r.getparent().remove(r._r)
+        p.add_run(f"{label} ")
+        field_run(p, f"SEQ {label} \\* ARABIC")
+        p.add_run(m.group(1))
+        field_end(p)
+        p.add_run("." + m.group(2))
+
+
+def word_update_fields(path: Path) -> bool:
+    """Lets Microsoft Word (if installed) fill in the table of contents and the lists of figures and
+    tables with page numbers, so that the delivered file needs no manual 'Update field'."""
+    if not Path("/Applications/Microsoft Word.app").exists():
+        return False
+    doc = Document(path)
+    for el in doc.settings.element.findall(qn("w:updateFields")):
+        doc.settings.element.remove(el)
+    doc.save(path)
+    script = f'''
+set f to POSIX file "{path}"
+tell application "Microsoft Word"
+    open f
+    delay 2
+    set d to active document
+    set n to count of (get tables of contents of d)
+    repeat with i from 1 to n
+        update (table of contents i of d)
+    end repeat
+    set m to count of (get tables of figures of d)
+    repeat with i from 1 to m
+        update (table of figures i of d)
+    end repeat
+    repeat with i from 1 to n
+        update (table of contents i of d)
+    end repeat
+    save d
+    close d saving no
+end tell'''
+    try:
+        subprocess.run(["osascript", "-e", script], check=True, capture_output=True, timeout=300)
+        return True
+    except (subprocess.SubprocessError, OSError) as e:
+        print("Word update failed:", e)
+        doc = Document(path); update_fields_on_open(doc); doc.save(path)
+        return False
+
+
 def post_process(path: Path):
     doc = Document(path)
+    demote_statement(doc)
+    center_equations(doc)
     chapter_labels(doc)
     table_captions(doc)
+    seq_captions(doc)
     style_tables(doc)
     style_lists(doc)
     size_images(doc)
@@ -489,8 +579,9 @@ def main():
     n = page_count()
     if n:
         build(n)
-        page_count()
-    print("saved", OUT, "| pages:", n)
+    updated = word_update_fields(OUT)
+    page_count()
+    print("saved", OUT, "| pages:", n, "| fields updated by Word:", updated)
 
 
 if __name__ == "__main__":
